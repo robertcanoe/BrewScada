@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+  <!-- Nada con menos de 14 días de publicado, salvo parches de seguridad (docs/desarrollo.md). -->
+  <ItemGroup Label="Programa">
+  </ItemGroup>
+  <ItemGroup Label="Pruebas">
+  </ItemGroup>
+</Project>

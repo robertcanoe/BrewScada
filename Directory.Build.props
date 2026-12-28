@@ -1,0 +1,28 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(CI)' == 'true'">true</RestoreLockedMode>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <Deterministic>true</Deterministic>
+    <!-- Que el programa no lleve dentro las carpetas, ni el nombre de usuario, de quien lo compila. -->
+    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildThisFileDirectory)=/brewscada/</PathMap>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <!-- La interfaz es de Windows, pero se puede compilar desde cualquier sistema. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- Donde se usa. Va aquí para que los archivos de bloqueo incluyan sus paquetes. -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <Version>2.0.0</Version>
+    <Product>BrewScada</Product>
+    <Authors>Roberto Cano Estévez y Carlos Castro</Authors>
+    <NeutralLanguage>es-ES</NeutralLanguage>
+    <SatelliteResourceLanguages>es</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>
