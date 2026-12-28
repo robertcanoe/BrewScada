@@ -45,6 +45,13 @@ internal sealed class Boton : Button
         base.OnMouseUp(mevent);
     }
 
+    protected override void OnEnabledChanged(EventArgs e)
+    {
+        // Desactivado no se entera de que el ratón se va, y al activarse otra vez parecería que sigue encima.
+        if (!Enabled) _encima = _pulsado = false;
+        base.OnEnabledChanged(e);
+    }
+
     protected override void OnPaint(PaintEventArgs pevent)
     {
         var g = pevent.Graphics;

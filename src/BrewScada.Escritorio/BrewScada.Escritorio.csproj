@@ -6,7 +6,8 @@
     <AssemblyTitle>BrewScada</AssemblyTitle>
     <RootNamespace>BrewScada.Escritorio</RootNamespace>
     <UseWindowsForms>true</UseWindowsForms>
-    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- Los textos se dibujan a mano con la escala de la pantalla principal; en otra distinta, los ajusta Windows -->
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
     <ApplicationIcon>Recursos/brewscada.ico</ApplicationIcon>
     <!-- Al publicarlo lleva .NET dentro: no hay que instalar nada más -->
     <SelfContained Condition="'$(RuntimeIdentifier)' != ''">true</SelfContained>

@@ -11,7 +11,7 @@ public static class ErroresMongo
     {
         InvalidDataException => error.Message,
         MongoAuthenticationException => "MongoDB no acepta el usuario o la contraseña.",
-        MongoCommandException { Code: SinPermiso } => "Ese usuario de MongoDB no tiene permiso para usar la base de datos.",
+        MongoCommandException { Code: SinPermiso } => "MongoDB pide un usuario con permiso para usar la base de datos.",
         TimeoutException => "MongoDB no responde. ¿Está instalado y en marcha?",
         MongoConnectionException => "Se ha cortado la conexión con MongoDB.",
         _ => $"MongoDB ha dado un error: {error.Message}",

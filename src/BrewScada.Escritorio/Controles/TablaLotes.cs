@@ -35,7 +35,7 @@ internal sealed class TablaLotes : DataGridView
 
     public void Mostrar(IReadOnlyList<Lote> lotes)
     {
-        if (lotes.SequenceEqual(_lotes)) return;
+        if (ReferenceEquals(lotes, _lotes)) return;
         _lotes = lotes;
         if (Columns.Count == 0) PonerColumnas();
         RowCount = lotes.Count;

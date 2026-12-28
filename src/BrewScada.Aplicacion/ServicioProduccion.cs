@@ -18,6 +18,7 @@ public sealed class ServicioProduccion : IDisposable
     private readonly ColaGuardado _cola;
     private readonly List<Lote> _lotes;
     private readonly HashSet<int> _enAlmacen;
+    private IReadOnlyList<Lote>? _productoTerminado;
     private long _ultimoAvance;
 
     private ServicioProduccion(IRegistroPlanta registro, DatosPlanta datos, TimeProvider reloj)
@@ -41,8 +42,8 @@ public sealed class ServicioProduccion : IDisposable
     /// <summary>Todos los lotes, por orden.</summary>
     public IReadOnlyList<Lote> Lotes => _lotes;
 
-    /// <summary>Los que tienen sus botellas en el almacén, del más nuevo al más antiguo.</summary>
-    public IReadOnlyList<Lote> ProductoTerminado => [.. _lotes.Where(l => _enAlmacen.Contains(l.Numero)).Reverse()];
+    /// <summary>Los que tienen sus botellas en el almacén, del más nuevo al más antiguo. Es la misma lista mientras no cambie nada.</summary>
+    public IReadOnlyList<Lote> ProductoTerminado => _productoTerminado ??= [.. _lotes.Where(l => _enAlmacen.Contains(l.Numero)).Reverse()];
 
     /// <summary>Si lo que pase quedará guardado para la próxima vez.</summary>
     public bool SeGuarda { get; }
@@ -72,6 +73,7 @@ public sealed class ServicioProduccion : IDisposable
     {
         if (_enAlmacen.Count == 0) return;
         _enAlmacen.Clear();
+        _productoTerminado = null;
         _cola.Anotar((registro, cancelacion) => registro.VaciarProductoAsync(cancelacion));
     }
 
@@ -91,6 +93,7 @@ public sealed class ServicioProduccion : IDisposable
         if (lote.Estado == EstadoLote.EnMarcha) _lotes.Add(lote);
         else _lotes[^1] = lote;
         if (lote.Estado == EstadoLote.Terminado) _enAlmacen.Add(lote.Numero);
+        _productoTerminado = null;
         Guardar(lote);
     }
 

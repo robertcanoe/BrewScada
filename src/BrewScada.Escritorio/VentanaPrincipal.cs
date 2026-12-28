@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using BrewScada.Aplicacion;
 using BrewScada.Dominio;
 using BrewScada.Escritorio.Controles;
@@ -28,7 +29,10 @@ internal sealed partial class VentanaPrincipal : Form
 
     /// <summary>Hasta que no se sabe qué había guardado, no se puede empezar.</summary>
     private bool _conectando = true;
+
+    /// <summary>Se está esperando a que se guarde todo.</summary>
     private bool _cerrando;
+    private bool _yaSePuedeCerrar;
 
     /// <param name="abrirRegistro">Prepara la conexión con la base de datos. Puede fallar, y entonces la planta funciona sin guardar.</param>
     /// <param name="dialogos">Nulo para usar los de Windows.</param>
@@ -61,7 +65,8 @@ internal sealed partial class VentanaPrincipal : Form
         Refrescar();
         try
         {
-            _registro ??= _abrirRegistro();
+            // En otro hilo, porque una dirección mongodb+srv:// se busca en internet al preparar la conexión.
+            _registro ??= await Task.Run(_abrirRegistro);
             var guardado = await ServicioProduccion.AbrirAsync(_registro, _reloj);
             guardado.Guardado.Fallo += error => _diario.Anotar("Al guardar en MongoDB", error);
             _servicio.Dispose();
@@ -78,6 +83,14 @@ internal sealed partial class VentanaPrincipal : Form
         if (!IsDisposed) Refrescar();
     }
 
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        // En una pantalla pequeña, o con mucha escala, no cabe entera y se quedaría debajo de la barra de tareas.
+        var sitio = Screen.FromControl(this).WorkingArea;
+        if (Width > sitio.Width || Height > sitio.Height) WindowState = FormWindowState.Maximized;
+    }
+
     protected override async void OnShown(EventArgs e)
     {
         base.OnShown(e);
@@ -90,9 +103,10 @@ internal sealed partial class VentanaPrincipal : Form
     {
         base.OnFormClosing(e);
         // Si es Windows quien se apaga, no hay tiempo de preguntar. El lote en marcha constará como interrumpido al volver a abrir.
-        if (_cerrando || e.CloseReason is CloseReason.WindowsShutDown or CloseReason.TaskManagerClosing) return;
+        if (_yaSePuedeCerrar || e.CloseReason is CloseReason.WindowsShutDown or CloseReason.TaskManagerClosing) return;
 
         e.Cancel = true;
+        if (_cerrando) return;
         if (_servicio.Linea.Estado != EstadoLinea.Parada
             && !_dialogos.Preguntar("Hay un lote en marcha", "Si sales ahora se queda a medias, y lo que ha gastado no vuelve al almacén.", "Salir", "Seguir")) return;
 
@@ -103,6 +117,7 @@ internal sealed partial class VentanaPrincipal : Form
             if (!_dialogos.Preguntar("Quedan cambios sin guardar", $"MongoDB no responde y faltan {Textos.Cuenta(_servicio.Guardado.Pendientes, "cambio", "cambios")}. Si sales ahora se pierden.", "Seguir esperando", "Salir")) break;
         }
 
+        _yaSePuedeCerrar = true;
         Close();
     }
 
@@ -149,7 +164,16 @@ internal sealed partial class VentanaPrincipal : Form
             return;
         }
 
-        if (_dialogos.Preguntar("PDF guardado", ruta, "Abrir", "Cerrar")) _dialogos.Abrir(ruta);
+        if (!_dialogos.Preguntar("PDF guardado", ruta, "Abrir", "Cerrar")) return;
+        try
+        {
+            _dialogos.Abrir(ruta);
+        }
+        catch (Win32Exception error)
+        {
+            _diario.Anotar("Al abrir el PDF", error);
+            _dialogos.Avisar("No se ha podido abrir el PDF", $"Está guardado, pero Windows no sabe con qué programa abrirlo.\n\n{ruta}");
+        }
     }
 
     private async void AlReintentar(object? sender, EventArgs e) => await ConectarAsync();

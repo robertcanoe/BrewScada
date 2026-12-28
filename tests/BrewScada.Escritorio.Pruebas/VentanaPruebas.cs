@@ -167,6 +167,19 @@ public class VentanaPruebas
     });
 
     [Fact]
+    public Task Si_no_hay_con_que_abrir_el_PDF_lo_dice_y_sigue() => Escenario.Probar(async e =>
+    {
+        e.Pulsar("botonEmpezar");
+        e.Dialogos.Ruta = Path.Combine(e.Carpeta, "registro.pdf");
+        e.Dialogos.SinLector = true;
+        e.Dialogos.Respuestas.Enqueue(true);
+        e.Pulsar("botonPdf");
+        await e.Hasta(() => e.Dialogos.Vistos.Count == 3);
+        Assert.Equal("No se ha podido abrir el PDF", e.Dialogos.Vistos[2]);
+        Assert.True(File.Exists(e.Dialogos.Ruta));
+    });
+
+    [Fact]
     public Task Con_un_lote_en_marcha_pregunta_antes_de_salir() => Escenario.Probar(async e =>
     {
         var cerrada = false;
@@ -197,6 +210,28 @@ public class VentanaPruebas
             return cerrada;
         });
         Assert.Equal(["Hay un lote en marcha", "Quedan cambios sin guardar", "Quedan cambios sin guardar"], e.Dialogos.Vistos);
+    });
+
+    [Fact]
+    public Task Pulsar_la_X_otra_vez_mientras_guarda_no_se_salta_la_espera() => Escenario.Probar(async e =>
+    {
+        var cerrada = false;
+        e.Ventana.FormClosed += (_, _) => cerrada = true;
+        e.Registro.Conectada = false;
+        e.Pulsar("botonEmpezar");
+        e.Dialogos.Respuestas.Enqueue(true);
+        e.Ventana.Close();
+        e.Ventana.Close();
+        Assert.False(cerrada);
+
+        e.Registro.Conectada = true;
+        await e.Hasta(() =>
+        {
+            e.Reloj.Advance(TimeSpan.FromMilliseconds(100));
+            return cerrada;
+        });
+        Assert.Equal(["Hay un lote en marcha"], e.Dialogos.Vistos);
+        Assert.Equal("1 Interrumpido", e.Registro.Guardado[^1]);
     });
 
     /// <summary>En la versión 1, con la letra de Windows a su tamaño normal, los botones y los paneles recortaban sus textos.</summary>

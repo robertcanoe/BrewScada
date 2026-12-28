@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using BrewScada.Aplicacion;
 using BrewScada.Dominio;
 using BrewScada.Escritorio.Controles;
@@ -133,6 +134,9 @@ internal sealed class DialogosDePruebas : IDialogos
 
     public string? Abierto { get; private set; }
 
+    /// <summary>No hay ningún programa para abrir los PDF.</summary>
+    public bool SinLector { get; set; }
+
     public string? DondeGuardarPdf(string nombre)
     {
         Vistos.Add(nombre);
@@ -147,5 +151,5 @@ internal sealed class DialogosDePruebas : IDialogos
 
     public void Avisar(string titulo, string texto) => Vistos.Add(titulo);
 
-    public void Abrir(string ruta) => Abierto = ruta;
+    public void Abrir(string ruta) => Abierto = SinLector ? throw new Win32Exception(1155) : ruta;
 }
