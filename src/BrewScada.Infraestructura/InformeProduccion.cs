@@ -18,7 +18,9 @@ public static class InformeProduccion
     static InformeProduccion() => QuestPDF.Settings.License = LicenseType.Community;
 
     /// <summary>Lo crea en memoria, para que un fallo a mitad no deje un archivo estropeado.</summary>
-    public static byte[] Crear(IReadOnlyList<Lote> lotes, DateTimeOffset ahora) => Document.Create(documento => documento.Page(pagina =>
+    public static byte[] Crear(IReadOnlyList<Lote> lotes, DateTimeOffset ahora) => Documento(lotes, ahora).GeneratePdf();
+
+    internal static IDocument Documento(IReadOnlyList<Lote> lotes, DateTimeOffset ahora) => Document.Create(documento => documento.Page(pagina =>
     {
         pagina.Size(PageSizes.A4);
         pagina.Margin(45);
@@ -31,7 +33,7 @@ public static class InformeProduccion
             columna.Item().Element(c => Tabla(c, lotes));
         });
         pagina.Footer().Element(Pie);
-    })).WithMetadata(new DocumentMetadata { Title = "Registro de producción", Creator = "BrewScada", Language = "es-ES", CreationDate = ahora, ModifiedDate = ahora }).GeneratePdf();
+    })).WithMetadata(new DocumentMetadata { Title = "Registro de producción", Creator = "BrewScada", Language = "es-ES", CreationDate = ahora, ModifiedDate = ahora });
 
     private static void Cabecera(IContainer hueco, DateTimeOffset ahora) => hueco.Column(columna =>
     {

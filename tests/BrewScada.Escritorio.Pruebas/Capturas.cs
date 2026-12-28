@@ -16,14 +16,14 @@ public class Capturas
     public Task En_marcha() => Hacer("en-marcha", e =>
     {
         e.Pulsar("botonEmpezar");
-        e.Pasar(77.5 * 2 + 32);
+        e.Pasar(77.5 * 2 + 57);
     });
 
     [Fact]
     public Task En_pausa() => Hacer("en-pausa", e =>
     {
         e.Pulsar("botonEmpezar");
-        e.Pasar(77.5 + 57);
+        e.Pasar(77.5 + 32);
         e.Pulsar("botonPausar");
     });
 

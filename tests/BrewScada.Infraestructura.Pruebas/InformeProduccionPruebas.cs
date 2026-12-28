@@ -1,6 +1,8 @@
 using System.Globalization;
 using BrewScada.Aplicacion;
 using BrewScada.Dominio;
+using QuestPDF.Fluent;
+using QuestPDF.Infrastructure;
 using UglyToad.PdfPig;
 using UglyToad.PdfPig.DocumentLayoutAnalysis.TextExtractor;
 
@@ -52,6 +54,26 @@ public class InformeProduccionPruebas
         {
             CultureInfo.CurrentCulture = anterior;
         }
+    }
+
+    /// <summary>La imagen de la documentación, con lotes inventados. Solo se hace si se dice dónde, en la variable <c>CAPTURAS</c>.</summary>
+    [Fact]
+    public void Captura_para_la_documentacion()
+    {
+        var carpeta = Environment.GetEnvironmentVariable("CAPTURAS");
+        Assert.SkipWhen(string.IsNullOrEmpty(carpeta), "Solo se hace si CAPTURAS dice en qué carpeta.");
+        var lotes = new List<Lote>();
+        var hora = _ahora.AddDays(-26);
+        for (var numero = 1; numero <= 17; numero++)
+        {
+            var terminado = numero != 4;
+            var fin = hora.AddHours(terminado ? 103 : 21);
+            lotes.Add(new(numero, "Lager", terminado ? EstadoLote.Terminado : EstadoLote.Interrumpido, hora, fin, terminado ? 900 : 0));
+            hora = fin;
+        }
+
+        Directory.CreateDirectory(carpeta!);
+        InformeProduccion.Documento(lotes, _ahora).GenerateImages(_ => Path.Combine(carpeta!, "informe.png"), new() { ImageFormat = ImageFormat.Png, RasterDpi = 144 });
     }
 
     private static List<string> Leer(IReadOnlyList<Lote> lotes)

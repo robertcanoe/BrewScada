@@ -14,7 +14,7 @@ function Esperar([string]$que, [scriptblock]$condicion) {
 
 Expand-Archive $Paquete $Trabajo
 $programa = Join-Path $Trabajo 'BrewScada\BrewScada.exe'
-$titulo = (Split-Path $Paquete -Leaf) -replace '^(BrewScada)-([\d.]+)-.*$', '$1 $2'
+$titulo = "BrewScada $(python "$PSScriptRoot/version.py")"
 $diario = Join-Path $env:LOCALAPPDATA 'BrewScada\errores.log'
 
 $abierto = Start-Process $programa -PassThru

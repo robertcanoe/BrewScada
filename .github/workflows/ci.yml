@@ -82,10 +82,10 @@ jobs:
         run: python scripts/empaquetar.py
       - name: Abrir, usar y cerrar el programa empaquetado
         shell: pwsh
-        run: .github/scripts/probar-paquete.ps1 -Paquete (Get-Item publicado/*.zip).FullName -Trabajo "$env:RUNNER_TEMP/instalado"
+        run: .github/scripts/probar-paquete.ps1 -Paquete publicado/BrewScada-win-x64.zip -Trabajo "$env:RUNNER_TEMP/instalado"
       - uses: actions/upload-artifact@v6
         with:
           name: programa
-          path: publicado/*.zip
+          path: publicado/BrewScada-win-x64.zip
           compression-level: 0
           if-no-files-found: error
