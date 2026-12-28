@@ -111,3 +111,4 @@ Si el ordenador se apaga de golpe no se estropea nada: al volver a abrir, el lot
 - **No controla una planta de verdad.** Es una simulación: no habla con autómatas ni con sensores.
 - **No tiene más recetas.** Hace una lager, siempre igual.
 - **No se puede usar desde dos ordenadores a la vez** con la misma base de datos.
+- **No sale a internet.** Solo habla con tu MongoDB. No tiene cuentas ni manda datos a nadie.

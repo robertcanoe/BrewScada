@@ -34,8 +34,10 @@ Si MongoDB está en el mismo ordenador y en su puerto de siempre, no hay nada qu
 Para instalarlo en Windows, descarga **MongoDB Community Server** de [su página](https://www.mongodb.com/try/download/community) y déjalo como servicio, que es la opción que viene marcada. Con Docker, en cualquier sistema:
 
 ```bash
-docker run -d --name mongodb -p 27017:27017 -v mongodb:/data/db mongo:8
+docker run -d --name mongodb -p 127.0.0.1:27017:27017 -v mongodb:/data/db mongo:8
 ```
+
+Con `127.0.0.1` solo se puede entrar desde tu ordenador. No lo quites: MongoDB va sin contraseña, y sin eso lo podría abrir cualquiera de tu red.
 
 Si está en otro sitio, cambia la dirección en `appsettings.json`, que está junto al programa:
 

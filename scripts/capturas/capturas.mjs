@@ -46,10 +46,10 @@ for (const [tema, tinta, fondo, sombra] of [
     `<div style="position:relative;width:1600px;height:900px;border-radius:36px;overflow:hidden;color:${tinta};background:${fondo}">
       <div style="position:absolute;left:90px;top:204px">
         <img src="${icono}" width="150" height="150" style="display:block;margin-left:-6px">
-        <h1 style="margin:30px 0 20px;font-size:100px;font-weight:700;line-height:1;letter-spacing:-.02em">BrewScada</h1>
+        <h1 style="margin:30px 0 20px;font-size:98px;font-weight:700;line-height:1;letter-spacing:-.02em">BrewScada</h1>
         <p style="font-size:38px;line-height:1.32;opacity:.88">Una planta cervecera<br>en la pantalla, del grano<br>a la botella</p>
       </div>
-      ${puesta(ventana('en-marcha', 930), 612, 118)}${puesta(hoja(262), 690, 452)}
+      ${puesta(ventana('en-marcha', 900), 656, 112)}${puesta(hoja(258), 930, 456)}
     </div>`,
   )
 }

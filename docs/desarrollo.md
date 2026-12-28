@@ -48,7 +48,7 @@ dotnet test --project tests/BrewScada.Dominio.Pruebas
 Las de MongoDB se saltan si no saben dónde está. Cada una usa su propia base de datos y la borra al acabar:
 
 ```bash
-docker run -d -p 27017:27017 mongo:8
+docker run -d -p 127.0.0.1:27017:27017 mongo:8
 BREWSCADA_PRUEBAS_MONGODB=mongodb://localhost:27017 dotnet test --project tests/BrewScada.Infraestructura.Pruebas
 ```
 
