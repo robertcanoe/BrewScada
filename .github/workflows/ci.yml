@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  # Todo menos la ventana, con un MongoDB de verdad.
+  linux:
+    name: Compilar y probar en Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mongo:
+        image: mongo:8
+        ports: ["27017:27017"]
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.version()'"
+          --health-interval 5s
+          --health-retries 12
+    env:
+      BREWSCADA_PRUEBAS_MONGODB: mongodb://localhost:27017
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Restaurar con versiones bloqueadas y auditoría de vulnerabilidades
+        run: dotnet restore BrewScada.slnx
+      - name: Compilar, con los avisos como errores
+        run: dotnet build BrewScada.slnx -c Release --no-restore
+      - name: Formato
+        run: dotnet format BrewScada.slnx --verify-no-changes --no-restore
+      - name: Licencias al día
+        run: scripts/licencias.py && git diff --exit-code -- LICENCIAS.txt
+      - name: Probar
+        run: |
+          for proyecto in Dominio Aplicacion Infraestructura; do
+            dotnet test --project "tests/BrewScada.$proyecto.Pruebas" -c Release --no-build
+          done
+
+  windows:
+    name: Probar la ventana y el programa en Windows
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - run: dotnet build BrewScada.slnx -c Release
+      - name: Probar, pulsando los botones de la ventana
+        run: dotnet test --solution BrewScada.slnx -c Release --no-build
+        env:
+          CAPTURAS: ${{ runner.temp }}\capturas
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: capturas
+          path: ${{ runner.temp }}\capturas
+          retention-days: 7
+      - name: Empaquetar
+        run: python scripts/empaquetar.py
+      - name: Abrir, usar y cerrar el programa empaquetado
+        shell: pwsh
+        run: .github/scripts/probar-paquete.ps1 -Paquete publicado/BrewScada-win-x64.zip -Trabajo "$env:RUNNER_TEMP/instalado"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: programa
+          path: publicado/BrewScada-win-x64.zip
+          compression-level: 0
+          if-no-files-found: error
+
+  docs:
+    name: Documentación y versión
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: .github/scripts/check-docs.py
+      - run: .github/scripts/version.py check
+
+  # Cuando llega a la rama principal un número de versión nuevo y pasa las pruebas, queda publicado con el programa y sus novedades.
+  publish:
+    name: Publicar la versión
+    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    needs: [linux, windows, docs]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: gh run download "$GITHUB_RUN_ID" --name programa
+      - run: .github/scripts/publish-version.sh BrewScada-win-x64.zip

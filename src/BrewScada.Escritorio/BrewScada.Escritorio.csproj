@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>BrewScada</AssemblyName>
+    <AssemblyTitle>BrewScada</AssemblyTitle>
+    <RootNamespace>BrewScada.Escritorio</RootNamespace>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Los textos se dibujan a mano con la escala de la pantalla principal; en otra distinta, los ajusta Windows -->
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <ApplicationIcon>Recursos/brewscada.ico</ApplicationIcon>
+    <!-- Al publicarlo lleva .NET dentro: no hay que instalar nada más -->
+    <SelfContained Condition="'$(RuntimeIdentifier)' != ''">true</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Los dibujos salen de arte/, con arte/generar.mjs -->
+    <EmbeddedResource Include="Recursos/*" LogicalName="%(Filename)%(Extension)" />
+    <Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="BrewScada.Escritorio.Pruebas" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BrewScada.Infraestructura/BrewScada.Infraestructura.csproj" />
+  </ItemGroup>
+</Project>

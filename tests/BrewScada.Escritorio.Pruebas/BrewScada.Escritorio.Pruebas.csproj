@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Para llevarlas a un Windows sin .NET, o a Wine (docs/desarrollo.md). Del programa solo se usa su biblioteca: da igual que él no lo lleve dentro -->
+    <SelfContained Condition="'$(RuntimeIdentifier)' != ''">true</SelfContained>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Comun/*.cs" LinkBase="Comun" />
+    <Using Include="BrewScada.Pruebas" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/BrewScada.Escritorio/BrewScada.Escritorio.csproj" />
+  </ItemGroup>
+</Project>

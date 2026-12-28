@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs><linearGradient id="vidrio" x1="0" x2="1"><stop offset="0" stop-color="#a65a1a"/><stop offset=".35" stop-color="#f0a63c"/><stop offset="1" stop-color="#b8661c"/></linearGradient></defs>
+  <path d="M41 12h14v16c0 10 12 13 12 29v29a6 6 0 0 1-6 6H35a6 6 0 0 1-6-6V57c0-16 12-19 12-29z" fill="url(#vidrio)"/>
+  <rect x="38" y="4" width="20" height="11" rx="3" fill="#ffcb62"/>
+  <rect x="29" y="58" width="38" height="22" fill="#fff4dc"/><rect x="29" y="62" width="38" height="4" fill="#d98a24"/><circle cx="48" cy="73" r="4" fill="#d98a24"/>
+</svg>

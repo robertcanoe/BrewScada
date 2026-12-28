@@ -1,0 +1,4 @@
+[
+  {"_id": {"$oid": "6b3204d6051e4126bbb069ba"}, "BatchName": "Batch_0001", "CantidadBotellas": "Batch_0001: (Lager) 900 botellas ➞ 1L", "FechaProduccion": "01/01/2027 13:42:12"},
+  {"_id": {"$oid": "6b320539051e4126bbb069bd"}, "BatchName": "Batch_0002", "CantidadBotellas": "Batch_0002: (Lager) 900 botellas ➞ 1L", "FechaProduccion": "01/01/2027 13:42:51"}
+]

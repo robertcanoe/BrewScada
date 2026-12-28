@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="PdfPig" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/BrewScada.Infraestructura/BrewScada.Infraestructura.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Lo que dejó en MongoDB la versión 1.0.0, ejecutada de verdad y exportada tal cual -->
+    <EmbeddedResource Include="Version1/*.json" LogicalName="%(Filename)" />
+  </ItemGroup>
+</Project>

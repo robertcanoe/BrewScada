@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="acero" x1="0" x2="1"><stop offset="0" stop-color="#697683"/><stop offset=".28" stop-color="#cfd8e0"/><stop offset=".62" stop-color="#97a4b0"/><stop offset="1" stop-color="#56626e"/></linearGradient>
+    <linearGradient id="oscuro" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4a5561"/><stop offset="1" stop-color="#333c46"/></linearGradient>
+    <linearGradient id="grano" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eec27a"/><stop offset="1" stop-color="#c98d3e"/></linearGradient>
+    <linearGradient id="harina" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe3ae"/><stop offset="1" stop-color="#e0ab5c"/></linearGradient>
+  </defs>
+  <!-- El grano que espera en la tolva -->
+  <path d="M112 44c14-20 40-30 62-24 10-10 42-10 54 0 22-4 46 6 60 24z" fill="url(#grano)"/>
+  <g fill="#a86f2b"><ellipse cx="150" cy="34" rx="6" ry="3.4" transform="rotate(-24 150 34)"/><ellipse cx="176" cy="26" rx="6" ry="3.4" transform="rotate(18 176 26)"/><ellipse cx="203" cy="22" rx="6" ry="3.4" transform="rotate(-10 203 22)"/><ellipse cx="231" cy="29" rx="6" ry="3.4" transform="rotate(28 231 29)"/><ellipse cx="256" cy="37" rx="6" ry="3.4" transform="rotate(-18 256 37)"/><ellipse cx="190" cy="36" rx="6" ry="3.4" transform="rotate(34 190 36)"/><ellipse cx="215" cy="37" rx="6" ry="3.4" transform="rotate(-30 215 37)"/></g>
+  <!-- La tolva -->
+  <path d="M100 42h200l-58 68h-84z" fill="url(#acero)"/>
+  <rect x="94" y="38" width="212" height="11" rx="5.5" fill="#dfe6ec"/>
+  <!-- El molino, con sus dos rodillos -->
+  <rect x="142" y="108" width="116" height="60" rx="9" fill="url(#acero)"/>
+  <rect x="156" y="117" width="88" height="42" rx="6" fill="#1a2026"/>
+  <g stroke="#1a2026" stroke-width="3"><circle cx="180" cy="138" r="17" fill="#b9c4ce"/><circle cx="220" cy="138" r="17" fill="#b9c4ce"/></g>
+  <g stroke="#6d7985" stroke-width="3" stroke-linecap="round"><path d="M180 126v24M168 138h24M171.500 129.500l17 17M188.500 129.500l-17 17"/><path d="M220 126v24M208 138h24M211.500 129.500l17 17M228.500 129.500l-17 17"/></g>
+  <!-- El motor -->
+  <rect x="258" y="122" width="16" height="32" fill="#56626e"/>
+  <rect x="272" y="114" width="50" height="48" rx="8" fill="url(#oscuro)"/>
+  <g stroke="#697683" stroke-width="3" stroke-linecap="round"><path d="M284 124v28M294 124v28M304 124v28"/></g>
+  <!-- La salida y la tolva de malta molida -->
+  <path d="M176 168h48l-9 20h-30z" fill="#7b8894"/>
+  <path d="M122 188h156a8 8 0 0 1 8 8v74a16 16 0 0 1-16 16H130a16 16 0 0 1-16-16v-74a8 8 0 0 1 8-8z" fill="url(#acero)"/>
+  <rect x="130" y="200" width="140" height="72" rx="8" fill="#161b20"/>
+  <g class="lleno"><path d="M130 214c22-2 40-14 70-14s48 12 70 14v50a8 8 0 0 1-8 8H138a8 8 0 0 1-8-8z" fill="url(#harina)"/>
+    <g fill="#b97f36"><circle cx="152" cy="234" r="2.600"/><circle cx="174" cy="222" r="2.600"/><circle cx="198" cy="240" r="2.600"/><circle cx="222" cy="224" r="2.600"/><circle cx="246" cy="242" r="2.600"/><circle cx="164" cy="256" r="2.600"/><circle cx="214" cy="258" r="2.600"/><circle cx="240" cy="260" r="2.600"/><circle cx="188" cy="260" r="2.600"/></g></g>
+  <path d="M140 206h26v6h-20v46h-6z" fill="#fff" opacity=".16"/>
+</svg>
