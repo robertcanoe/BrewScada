@@ -12,13 +12,19 @@ public class SinConexionPruebas
         var error = await Assert.ThrowsAnyAsync<Exception>(() => registro.CargarAsync(TestContext.Current.CancellationToken));
         Assert.Equal("MongoDB no responde. ¿Está instalado y en marcha?", ErroresMongo.Explicar(error));
         Assert.Equal("localhost:1", registro.Donde);
+        Assert.DoesNotContain("secreta", error.ToString(), StringComparison.Ordinal);
     }
 
-    [Fact]
-    public void Si_la_direccion_esta_mal_escrita_lo_dice()
+    /// <summary>El error de MongoDB repite la dirección. No puede llegar al diario de errores con la contraseña dentro.</summary>
+    [Theory]
+    [InlineData("localhost:27017")]
+    [InlineData("mongodb://usuario:secre@ta@servidor:27017")]
+    [InlineData("mongodb://usuario:secreta@servidor:puerto")]
+    public void Si_la_direccion_esta_mal_escrita_lo_dice_sin_repetirla(string conexion)
     {
-        var error = Assert.ThrowsAny<Exception>(() => new RegistroMongo(new("localhost:27017", "Nada")));
+        var error = Assert.ThrowsAny<Exception>(() => new RegistroMongo(new(conexion, "Nada")));
         Assert.Equal("La dirección de MongoDB no está bien escrita.", ErroresMongo.Explicar(error));
+        Assert.DoesNotContain("secre", error.ToString(), StringComparison.Ordinal);
     }
 
     [Fact]

@@ -20,9 +20,10 @@ public sealed partial class RegistroMongo : IRegistroPlanta, IDisposable
     private readonly IMongoCollection<DocumentoBotellas> _botellas;
     private readonly IMongoCollection<DocumentoContador> _contadores;
 
+    /// <exception cref="InvalidDataException">La dirección no se entiende.</exception>
     public RegistroMongo(Configuracion configuracion)
     {
-        var ajustes = MongoClientSettings.FromConnectionString(configuracion.Conexion);
+        var ajustes = Ajustes(configuracion.Conexion);
         ajustes.ApplicationName = "BrewScada";
         if (ajustes.ServerSelectionTimeout == MongoDefaults.ServerSelectionTimeout) ajustes.ServerSelectionTimeout = _espera;
         _cliente = new MongoClient(ajustes);
@@ -103,6 +104,19 @@ public sealed partial class RegistroMongo : IRegistroPlanta, IDisposable
                 Builders<DocumentoLote>.Update.Set(l => l.Estado, DocumentoLote.Terminado).Set(l => l.Botellas, botellas), cancellationToken: cancelacion);
             // Lo último: si se corta antes, la próxima vez se repite.
             await _botellas.UpdateOneAsync(b => b.Id == antiguo.Id, Builders<DocumentoBotellas>.Update.Set(b => b.Botellas, botellas), cancellationToken: cancelacion);
+        }
+    }
+
+    private static MongoClientSettings Ajustes(string conexion)
+    {
+        try
+        {
+            return MongoClientSettings.FromConnectionString(conexion);
+        }
+        catch (Exception e) when (e is MongoConfigurationException or FormatException or ArgumentException)
+        {
+            // Sin el error original: repite la dirección entera, que puede llevar la contraseña, y acabaría en el diario de errores.
+            throw new InvalidDataException("La dirección de MongoDB no está bien escrita.");
         }
     }
 
