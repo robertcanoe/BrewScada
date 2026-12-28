@@ -70,6 +70,14 @@ jobs:
           name: capturas
           path: ${{ runner.temp }}\capturas
           retention-days: 7
+      - name: Escribir las capturas en el registro (temporal)
+        if: always()
+        shell: pwsh
+        run: |
+          foreach ($imagen in Get-ChildItem "$env:RUNNER_TEMP/capturas/*.png") {
+            $texto = [Convert]::ToBase64String([IO.File]::ReadAllBytes($imagen))
+            for ($i = 0; $i -lt $texto.Length; $i += 4000) { "IMG:$($imagen.BaseName):" + $texto.Substring($i, [Math]::Min(4000, $texto.Length - $i)) }
+          }
       - name: Empaquetar
         run: python scripts/empaquetar.py
       - name: Abrir, usar y cerrar el programa empaquetado

@@ -41,6 +41,7 @@ internal sealed partial class VentanaPrincipal : Form
         _servicio = ServicioProduccion.SinGuardar(reloj);
 
         InitializeComponent();
+        Text = $"BrewScada {typeof(VentanaPrincipal).Assembly.GetName().Version!.ToString(3)}";
         Icon = Recursos.Icono();
         BackColor = Tema.Fondo;
         ForeColor = Tema.Texto;

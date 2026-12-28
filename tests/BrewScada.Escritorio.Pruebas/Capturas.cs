@@ -65,8 +65,8 @@ public class Capturas
         Assert.SkipWhen(string.IsNullOrEmpty(carpeta), "Solo se hacen si CAPTURAS dice en qué carpeta.");
         return Escenario.Probar(async e =>
         {
+            var marco = e.Medir(1264, 681);
             await preparar(e);
-            var marco = e.Buscar<TableLayoutPanel>("marco");
             using var imagen = new Bitmap(marco.Width, marco.Height);
             using (var g = Graphics.FromImage(imagen)) Pintar(marco, g, Point.Empty);
             Directory.CreateDirectory(carpeta!);

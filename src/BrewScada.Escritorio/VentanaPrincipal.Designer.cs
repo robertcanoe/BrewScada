@@ -63,6 +63,7 @@ partial class VentanaPrincipal
         flechaAlmacen = new Flecha();
         panelProducto = new Tarjeta();
         contenidoProducto = new TableLayoutPanel();
+        cabeceraProducto = new TableLayoutPanel();
         tituloProducto = new Rotulo();
         totalProducto = new Rotulo();
         botonVaciar = new Boton();
@@ -82,6 +83,7 @@ partial class VentanaPrincipal
         proceso.SuspendLayout();
         panelProducto.SuspendLayout();
         contenidoProducto.SuspendLayout();
+        cabeceraProducto.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)tablaProducto).BeginInit();
         SuspendLayout();
         //
@@ -526,19 +528,11 @@ partial class VentanaPrincipal
         //
         // contenidoProducto
         //
-        contenidoProducto.ColumnCount = 4;
-        contenidoProducto.ColumnStyles.Add(new ColumnStyle());
+        contenidoProducto.ColumnCount = 1;
         contenidoProducto.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        contenidoProducto.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 76F));
-        contenidoProducto.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130F));
-        contenidoProducto.Controls.Add(tituloProducto, 0, 0);
-        contenidoProducto.Controls.Add(totalProducto, 1, 0);
-        contenidoProducto.Controls.Add(botonVaciar, 2, 0);
-        contenidoProducto.Controls.Add(botonPdf, 3, 0);
+        contenidoProducto.Controls.Add(cabeceraProducto, 0, 0);
         contenidoProducto.Controls.Add(tablaProducto, 0, 1);
-        contenidoProducto.SetColumnSpan(tablaProducto, 4);
         contenidoProducto.Controls.Add(sinProducto, 0, 1);
-        contenidoProducto.SetColumnSpan(sinProducto, 4);
         contenidoProducto.RowCount = 2;
         contenidoProducto.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         contenidoProducto.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
@@ -546,6 +540,24 @@ partial class VentanaPrincipal
         contenidoProducto.Margin = new Padding(0);
         contenidoProducto.TabIndex = 0;
         contenidoProducto.Name = "contenidoProducto";
+        //
+        // cabeceraProducto
+        //
+        cabeceraProducto.ColumnCount = 4;
+        cabeceraProducto.ColumnStyles.Add(new ColumnStyle());
+        cabeceraProducto.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        cabeceraProducto.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 76F));
+        cabeceraProducto.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130F));
+        cabeceraProducto.Controls.Add(tituloProducto, 0, 0);
+        cabeceraProducto.Controls.Add(totalProducto, 1, 0);
+        cabeceraProducto.Controls.Add(botonVaciar, 2, 0);
+        cabeceraProducto.Controls.Add(botonPdf, 3, 0);
+        cabeceraProducto.RowCount = 1;
+        cabeceraProducto.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        cabeceraProducto.Dock = DockStyle.Fill;
+        cabeceraProducto.Margin = new Padding(0);
+        cabeceraProducto.TabIndex = 0;
+        cabeceraProducto.Name = "cabeceraProducto";
         //
         // tituloProducto
         //
@@ -617,8 +629,9 @@ partial class VentanaPrincipal
         Name = "VentanaPrincipal";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "BrewScada";
+        cabeceraProducto.ResumeLayout(false);
+        cabeceraProducto.PerformLayout();
         contenidoProducto.ResumeLayout(false);
-        contenidoProducto.PerformLayout();
         panelProducto.ResumeLayout(false);
         proceso.ResumeLayout(false);
         contenidoMateriales.ResumeLayout(false);
@@ -679,6 +692,7 @@ partial class VentanaPrincipal
     private Flecha flechaAlmacen;
     private Tarjeta panelProducto;
     private TableLayoutPanel contenidoProducto;
+    private TableLayoutPanel cabeceraProducto;
     private Rotulo tituloProducto;
     private Rotulo totalProducto;
     private Boton botonVaciar;

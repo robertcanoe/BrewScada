@@ -14,11 +14,12 @@ function Esperar([string]$que, [scriptblock]$condicion) {
 
 Expand-Archive $Paquete $Trabajo
 $programa = Join-Path $Trabajo 'BrewScada\BrewScada.exe'
+$titulo = (Split-Path $Paquete -Leaf) -replace '^(BrewScada)-([\d.]+)-.*$', '$1 $2'
 $diario = Join-Path $env:LOCALAPPDATA 'BrewScada\errores.log'
 
 $abierto = Start-Process $programa -PassThru
-Esperar 'que se abra la ventana' { $abierto.Refresh(); if ($abierto.HasExited) { throw "Se ha cerrado solo, con el código $($abierto.ExitCode)" }; $abierto.MainWindowTitle -eq 'BrewScada' }
-Write-Host "Abierto: $((Get-Item $programa).VersionInfo.ProductName) $((Get-Item $programa).VersionInfo.ProductVersion)"
+Esperar 'que se abra la ventana' { $abierto.Refresh(); if ($abierto.HasExited) { throw "Se ha cerrado solo, con el código $($abierto.ExitCode)" }; $abierto.MainWindowTitle -eq $titulo }
+Write-Host "Abierto: $titulo"
 
 Esperar 'que se dé cuenta de que no hay MongoDB' { (Test-Path $diario) -and (Select-String -Quiet 'Al conectar con MongoDB' $diario) }
 if (Select-String -Quiet 'Fallo inesperado' $diario) { throw (Get-Content -Raw $diario) }

@@ -11,6 +11,7 @@ public class VentanaPruebas
     {
         Assert.Equal(("Parada", "Lista para empezar", "Hay para 10 lotes"), (e.Texto("estado"), e.Texto("detalle"), e.Texto("materiales")));
         Assert.Equal("Guardando en localhost:27017", e.Texto("conexion"));
+        Assert.Matches(@"^BrewScada \d+\.\d+\.\d+$", e.Ventana.Text);
         Assert.Equal("botonEmpezar", e.Ventana.ActiveControl!.Name);
         Assert.Equal((false, false, false, false, false), (e.SePuede("botonPausar"), e.SePuede("botonTerminar"), e.SePuede("botonReponer"), e.SePuede("botonVaciar"), e.SePuede("botonPdf")));
         return Task.CompletedTask;
@@ -200,18 +201,16 @@ public class VentanaPruebas
 
     /// <summary>En la versión 1, con la letra de Windows a su tamaño normal, los botones y los paneles recortaban sus textos.</summary>
     [Theory]
-    [InlineData(1, 1)]
-    [InlineData(1280, 720)]
-    [InlineData(1920, 1040)]
+    [InlineData(1104, 601)] // La ventana más pequeña que se admite, sin sus bordes
+    [InlineData(1264, 681)]
+    [InlineData(1904, 1001)]
     public Task Ningun_texto_se_corta_ni_se_sale(int ancho, int alto) => Escenario.Probar(e =>
     {
-        // Por debajo de su tamaño mínimo no se deja encoger
-        e.Ventana.Size = new Size(Math.Max(ancho, e.Ventana.MinimumSize.Width), Math.Max(alto, e.Ventana.MinimumSize.Height));
-        e.Ventana.PerformLayout();
+        var marco = e.Medir(ancho, alto);
         e.Registro.Conectada = false;
         e.Pulsar("botonEmpezar");
         e.Pasar(775);
-        foreach (var control in Todos(e.Ventana).Where(c => c.Visible))
+        foreach (var control in Todos(marco).Where(c => c.Visible))
         {
             Assert.True(control.Parent!.ClientRectangle.Contains(control.Bounds), $"{control.Name} se sale de {control.Parent.Name}: {control.Bounds} en {control.Parent.ClientRectangle}");
             if (control is not (Rotulo or Boton) || control.Name == "textoAviso") continue;

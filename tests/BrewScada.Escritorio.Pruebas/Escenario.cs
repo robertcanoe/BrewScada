@@ -81,6 +81,16 @@ internal sealed class Escenario : IDisposable
         Application.DoEvents();
     }
 
+    /// <summary>Le da al contenido de la ventana un tamaño, aunque no quepa en la pantalla donde se ejecutan las pruebas.</summary>
+    public TableLayoutPanel Medir(int ancho, int alto)
+    {
+        var marco = Buscar<TableLayoutPanel>("marco");
+        marco.Dock = DockStyle.None;
+        marco.Size = new Size(ancho, alto);
+        Application.DoEvents();
+        return marco;
+    }
+
     /// <summary>Deja pasar tiempo en la planta.</summary>
     public void Pasar(double segundos)
     {
