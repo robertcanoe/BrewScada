@@ -1,0 +1,7 @@
+[
+  {"_id": {"$oid": "6b3204c4051e4126bbb069b8"}, "BatchName": "Batch_0001", "Status": "Started", "StartDate": {"$date": {"$numberLong": "1798440132568"}}, "EndDate": {"$date": {"$numberLong": "1798810932568"}}},
+  {"_id": {"$oid": "6b3204c4051e4126bbb069b9"}, "BatchName": "Batch_0001", "Status": "Started", "StartDate": {"$date": {"$numberLong": "1798440132568"}}, "EndDate": {"$date": {"$numberLong": "1798810932568"}}},
+  {"_id": {"$oid": "6b3204eb051e4126bbb069bb"}, "BatchName": "Batch_0002", "Status": "Started", "StartDate": {"$date": {"$numberLong": "1798440171933"}}, "EndDate": {"$date": {"$numberLong": "1798810971933"}}},
+  {"_id": {"$oid": "6b3204eb051e4126bbb069bc"}, "BatchName": "Batch_0002", "Status": "Started", "StartDate": {"$date": {"$numberLong": "1798440171933"}}, "EndDate": {"$date": {"$numberLong": "1798810971933"}}},
+  {"_id": {"$oid": "6b320539051e4126bbb069be"}, "BatchName": "Batch_0003", "Status": "Started", "StartDate": {"$date": {"$numberLong": "1798810971933"}}, "EndDate": {"$date": {"$numberLong": "1799181771933"}}}
+]

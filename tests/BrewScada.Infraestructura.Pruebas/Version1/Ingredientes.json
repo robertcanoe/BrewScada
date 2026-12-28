@@ -1,0 +1,7 @@
+[
+  {"_id": {"$oid": "6b3204b9051e4126bbb069b3"}, "Nombre": "Malta", "Cantidad": {"$numberDecimal": "2000"}, "UmbralMinimo": {"$numberDecimal": "200"}},
+  {"_id": {"$oid": "6b3204b9051e4126bbb069b4"}, "Nombre": "Agua", "Cantidad": {"$numberDecimal": "12000"}, "UmbralMinimo": {"$numberDecimal": "1200"}},
+  {"_id": {"$oid": "6b3204b9051e4126bbb069b5"}, "Nombre": "Levadura", "Cantidad": {"$numberDecimal": "7.5"}, "UmbralMinimo": {"$numberDecimal": "0.75"}},
+  {"_id": {"$oid": "6b3204b9051e4126bbb069b6"}, "Nombre": "Botellas", "Cantidad": {"$numberDecimal": "10000"}, "UmbralMinimo": {"$numberDecimal": "900"}},
+  {"_id": {"$oid": "6b3204b9051e4126bbb069b7"}, "Nombre": "Lúpulo", "Cantidad": {"$numberDecimal": "30"}, "UmbralMinimo": {"$numberDecimal": "3"}}
+]
