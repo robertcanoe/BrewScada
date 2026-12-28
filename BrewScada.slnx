@@ -2,11 +2,13 @@
   <Folder Name="/src/">
     <Project Path="src/BrewScada.Aplicacion/BrewScada.Aplicacion.csproj" />
     <Project Path="src/BrewScada.Dominio/BrewScada.Dominio.csproj" />
+    <Project Path="src/BrewScada.Escritorio/BrewScada.Escritorio.csproj" />
     <Project Path="src/BrewScada.Infraestructura/BrewScada.Infraestructura.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/BrewScada.Aplicacion.Pruebas/BrewScada.Aplicacion.Pruebas.csproj" />
     <Project Path="tests/BrewScada.Dominio.Pruebas/BrewScada.Dominio.Pruebas.csproj" />
+    <Project Path="tests/BrewScada.Escritorio.Pruebas/BrewScada.Escritorio.Pruebas.csproj" />
     <Project Path="tests/BrewScada.Infraestructura.Pruebas/BrewScada.Infraestructura.Pruebas.csproj" />
   </Folder>
 </Solution>
