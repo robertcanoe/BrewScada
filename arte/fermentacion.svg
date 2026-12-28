@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="acero" x1="0" x2="1"><stop offset="0" stop-color="#697683"/><stop offset=".28" stop-color="#d9e1e8"/><stop offset=".62" stop-color="#97a4b0"/><stop offset="1" stop-color="#56626e"/></linearGradient>
+    <linearGradient id="cerveza" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffcb62"/><stop offset="1" stop-color="#d98a24"/></linearGradient>
+  </defs>
+  <!-- Las patas, detrás -->
+  <g fill="#56626e"><path d="M128 170h12v116h-12zM260 170h12v116h-12z"/><rect x="118" y="282" width="32" height="8" rx="4"/><rect x="250" y="282" width="32" height="8" rx="4"/><rect x="134" y="246" width="132" height="6"/></g>
+  <!-- La válvula de arriba y el tubo del gas -->
+  <path d="M194 24V10h12v14z" fill="#97a4b0"/><rect x="184" y="4" width="32" height="8" rx="4" fill="#cfd8e0"/>
+  <path d="M250 42c26-10 44 2 44 30v124" fill="none" stroke="#7b8894" stroke-width="7" stroke-linecap="round"/>
+  <!-- El depósito: cilindro y cono -->
+  <path d="M116 66c0-26 38-44 84-44s84 18 84 44v116l-68 84h-32l-68-84z" fill="url(#acero)"/>
+  <path d="M116 70h168M116 180h168" stroke="#5f6b77" stroke-width="3"/>
+  <!-- El visor sigue la forma del cono -->
+  <path d="M146 62h108a10 10 0 0 1 10 10v104l-52 62a10 10 0 0 1-8 4h-8a10 10 0 0 1-8-4l-52-62V72a10 10 0 0 1 10-10z" fill="#eef3f7"/>
+  <path d="M148 69h104a5 5 0 0 1 5 5v99.500l-50 59.500a5 5 0 0 1-4 2h-6a5 5 0 0 1-4-2l-50-59.500V74a5 5 0 0 1 5-5z" fill="#161b20"/>
+  <g class="lleno">
+    <path d="M143 98h114v75.500l-50 59.500a5 5 0 0 1-4 2h-6a5 5 0 0 1-4-2l-50-59.500z" fill="url(#cerveza)"/>
+    <!-- La espuma -->
+    <path d="M143 104V90c4-9 14-10 19-4 5-9 18-9 22 0 5-9 19-9 23 0 5-8 17-8 22 0 6-6 24-5 28 5v13c-10 6-20 3-28 0-10 5-22 5-31 0-9 5-20 5-28 0-9 4-19 4-27 0z" fill="#fff4dc"/>
+    <g fill="#fff" opacity=".6"><circle cx="164" cy="150" r="4"/><circle cx="184" cy="128" r="3"/><circle cx="200" cy="168" r="4.500"/><circle cx="222" cy="140" r="3.500"/><circle cx="238" cy="162" r="3"/><circle cx="190" cy="196" r="3.500"/><circle cx="212" cy="204" r="3"/><circle cx="176" cy="176" r="3"/><circle cx="236" cy="122" r="3.500"/><circle cx="201" cy="222" r="2.500"/></g>
+  </g>
+  <path d="M154 80h9v84h-9z" fill="#fff" opacity=".18"/>
+  <!-- El manómetro -->
+  <circle cx="294" cy="118" r="21" fill="#dfe6ec"/><circle cx="294" cy="118" r="16" fill="#1a2026"/>
+  <path d="M283 124a12.500 12.500 0 1 1 22 0" fill="none" stroke="#7b8894" stroke-width="2.500"/><path d="M294 119l7-8" stroke="#ffb547" stroke-width="3" stroke-linecap="round"/><circle cx="294" cy="119" r="2.500" fill="#ffb547"/>
+  <!-- La salida -->
+  <path d="M188 264h24v14h-24z" fill="#7b8894"/><rect x="180" y="276" width="40" height="8" rx="4" fill="#cfd8e0"/>
+</svg>

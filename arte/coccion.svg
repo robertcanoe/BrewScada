@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="cobre" x1="0" x2="1"><stop offset="0" stop-color="#8a452a"/><stop offset=".26" stop-color="#f0b48c"/><stop offset=".6" stop-color="#c8764c"/><stop offset="1" stop-color="#74371f"/></linearGradient>
+    <linearGradient id="cupula" x1="0" x2="1"><stop offset="0" stop-color="#9b5133"/><stop offset=".3" stop-color="#ffcfab"/><stop offset=".65" stop-color="#cf7f55"/><stop offset="1" stop-color="#7d3d24"/></linearGradient>
+    <linearGradient id="mosto" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffc55c"/><stop offset="1" stop-color="#c9741d"/></linearGradient>
+    <linearGradient id="acero" x1="0" x2="1"><stop offset="0" stop-color="#697683"/><stop offset=".28" stop-color="#cfd8e0"/><stop offset=".62" stop-color="#97a4b0"/><stop offset="1" stop-color="#56626e"/></linearGradient>
+    <radialGradient id="fuego" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ea5a2b"/></radialGradient>
+  </defs>
+  <!-- La chimenea -->
+  <path d="M186 50V28a14 14 0 0 1 14-14h54a10 10 0 0 1 0 20h-40v16z" fill="url(#cobre)"/>
+  <rect x="250" y="9" width="12" height="30" rx="5" fill="#ffcfab"/>
+  <!-- La cúpula y la olla -->
+  <path d="M106 112c0-40 42-66 94-66s94 26 94 66z" fill="url(#cupula)"/>
+  <rect x="96" y="106" width="208" height="14" rx="7" fill="#ffcfab"/>
+  <path d="M104 120h192v78c0 30-24 48-54 48h-84c-30 0-54-18-54-48z" fill="url(#cobre)"/>
+  <g fill="#6d331d"><circle cx="118" cy="132" r="3"/><circle cx="282" cy="132" r="3"/><circle cx="118" cy="196" r="3"/><circle cx="282" cy="196" r="3"/></g>
+  <!-- El visor -->
+  <rect x="132" y="130" width="136" height="98" rx="26" fill="#ffcfab"/>
+  <rect x="139" y="137" width="122" height="84" rx="20" fill="#161b20"/>
+  <g class="lleno">
+    <path d="M139 152c14-7 26 5 41 0s26-7 41 0 26 5 40 0v49a20 20 0 0 1-20 20h-82a20 20 0 0 1-20-20z" fill="url(#mosto)"/>
+    <g fill="#fff" opacity=".55"><circle cx="164" cy="196" r="5"/><circle cx="186" cy="178" r="3.500"/><circle cx="204" cy="204" r="4"/><circle cx="222" cy="182" r="5.500"/><circle cx="240" cy="200" r="3.500"/><circle cx="176" cy="210" r="3"/><circle cx="246" cy="172" r="3"/><circle cx="156" cy="172" r="3"/></g>
+    <!-- Los conos de lúpulo -->
+    <g fill="#86b86b"><path d="M168 162c7 2 10 8 8 15-7-1-11-7-8-15z"/><path d="M232 190c7 2 10 8 8 15-7-1-11-7-8-15z"/><path d="M204 164c7 2 10 8 8 15-7-1-11-7-8-15z"/></g>
+    <!-- El fuego -->
+    <g fill="url(#fuego)"><path d="M150 282c-13 0-17-15-7-24 1 5 4 6 6 5-2-8 3-15 10-18-1 8 11 13 9 25-1 8-9 12-18 12z"/><path d="M203 284c-15 0-20-17-8-27 1 6 4 7 7 6-3-9 3-18 11-21-1 9 13 15 11 28-2 9-11 14-21 14z"/><path d="M256 282c-13 0-17-15-7-24 1 5 4 6 6 5-2-8 3-15 10-18-1 8 11 13 9 25-1 8-9 12-18 12z"/></g>
+  </g>
+  <path d="M152 146h26a4 4 0 0 1 0 7h-20a6 6 0 0 0-6 6v24a3.500 3.500 0 0 1-7 0v-30a7 7 0 0 1 7-7z" fill="#fff" opacity=".2"/>
+  <!-- Las patas -->
+  <path d="M112 226l14 10-10 50h-14zM288 226l-14 10 10 50h14z" fill="url(#acero)"/>
+  <rect x="94" y="282" width="212" height="8" rx="4" fill="#56626e"/>
+</svg>

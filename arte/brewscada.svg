@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="fondo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#323c47"/><stop offset="1" stop-color="#171c21"/></linearGradient>
+    <linearGradient id="cerveza" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffcb62"/><stop offset="1" stop-color="#d9801c"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#fondo)"/>
+  <rect x="11" y="11" width="234" height="234" rx="51" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="6"/>
+  <!-- El nivel, como en un depósito -->
+  <g class="detalle" stroke="#ffb547" stroke-width="10" stroke-linecap="round"><path d="M40 114h22M40 144h13M40 174h22M40 204h13"/></g>
+  <!-- La jarra -->
+  <path d="M184 104h16a22 22 0 0 1 22 22v36a22 22 0 0 1-22 22h-18" fill="none" stroke="#dfe6ec" stroke-width="16"/>
+  <path d="M82 84h108l-8 122a12 12 0 0 1-12 11h-68a12 12 0 0 1-12-11z" fill="url(#cerveza)"/>
+  <g stroke="#fff" stroke-opacity=".42" stroke-width="10" stroke-linecap="round"><path d="M110 122l4 68M136 122v68M162 122l-4 68"/></g>
+  <path d="M84 104c-20 2-28-24-10-34 0-20 24-30 38-18 10-16 38-16 46 0 16-8 38 2 36 22 14 10 6 32-12 30-6 0-10-3-13-6-6 8-20 8-26 0-4 7-8 12-8 24 0 12-16 12-16 0 0-12-2-18-6-24-6 8-22 12-29 6z" fill="#fff4dc"/>
+</svg>
