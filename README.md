@@ -1,116 +1,50 @@
-<div align="center">
-  <img src="./img_app.png" alt="BrewScada Application">
-  <p><em>Vista principal de la aplicación BrewScada mostrando el panel de control de producción cervecera</em></p>
-</div>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/capturas/portada-dark.webp">
+    <img src="docs/capturas/portada-light.webp" alt="BrewScada: una planta cervecera en la pantalla, del grano a la botella. La ventana con un lote en marcha y el registro de producción en PDF">
+  </picture>
+</p>
 
 # BrewScada
-**BrewScada** es una aplicación desarrollada para la gestión automatizada de la producción de cerveza en una planta cervecera. Construida con **C#** y **WinForms**, simula y controla las etapas de producción (molienda, cocción, fermentación y embotellado), gestiona el inventario de materias primas y registra datos en una base de datos **MongoDB**. Incluye monitoreo en tiempo real, alertas de inventario y exportación de registros a PDF.
 
-## Características
+Simulador de una planta cervecera para Windows, al estilo de una sala de control. Sigue cada lote desde que se muele la malta hasta que se llenan las botellas, lleva la cuenta de las materias primas y guarda el registro de producción en MongoDB.
 
-- **Gestión de Batches**: Inicia, pausa, detiene y simula hasta 10 lotes consecutivos con nombres únicos (ej. `Batch_0001`).
-- **Simulación Acelerada**: 7.5 segundos equivalen a 1 hora real:
-  - Molienda: 1 hora (7.5 s).
-  - Cocción: 2 horas (15 s).
-  - Fermentación: 96 horas (15 s, optimizado).
-  - Embotellado: 4 horas (30 s).
-- **Inventario**: Controla malta, agua, levadura, botellas y lúpulo con alertas de bajo stock y un factor de merma del 10%.
-- **Monitoreo**: Barra de progreso y etiquetas en tiempo real para seguimiento de etapas e inventario.
-- **Registros**: Almacena datos en MongoDB y exporta logs a PDF usando iTextSharp.
-- **Interfaz**: UI intuitiva en WinForms con controles de inicio, pausa y detención.
+[![CI](https://github.com/robertcanoe/BrewScada/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/robertcanoe/BrewScada/actions/workflows/ci.yml)
+[![Versión](https://img.shields.io/github/v/release/robertcanoe/BrewScada?label=versi%C3%B3n&color=C9741D)](https://github.com/robertcanoe/BrewScada/releases/latest)
+![Windows 11](https://img.shields.io/badge/Windows-11-0078D4)
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
+![MongoDB 8](https://img.shields.io/badge/MongoDB-8-00684A)
 
-## Requisitos
+Versión actual: **2.0.0** · [Descargar](https://github.com/robertcanoe/BrewScada/releases/latest/download/BrewScada-win-x64.zip) · [Novedades](CHANGELOG.md) · [Documentación](docs/README.md)
 
-### Software
-- **Sistema Operativo**: Windows 10 o superior.
-- **.NET Framework**: 4.7.2 o superior.
-- **MongoDB Server**: 4.0 o superior, configurado en `localhost:27017`.
-- **Dependencias**:
-  - `MongoDB.Driver` (instalable vía NuGet).
-  - `iTextSharp` (instalable vía NuGet).
+## Qué hace
 
-### Hardware
-- **Procesador**: 1 GHz o superior.
-- **RAM**: Mínimo 2 GB.
-- **Espacio en Disco**: 500 MB (incluye MongoDB y datos).
+| Parte | Qué ves | Qué puedes hacer |
+| --- | --- | --- |
+| **Producción** | Qué lote está en marcha y por dónde va la serie | Hacer diez lotes seguidos, pausarlos o terminar uno antes |
+| **Etapas** | Molienda, cocción, fermentación y embotellado. Cada equipo se llena según avanza | Seguir 103 horas de planta en poco más de un minuto |
+| **Materias primas** | Cuánto queda de malta, agua, lúpulo, levadura y botellas, y para cuántos lotes llega | Reponerlas |
+| **Producto terminado** | Los lotes embotellados y el total de botellas | Vaciar el almacén |
+| **Registro** | Todos los lotes, con su estado y sus fechas | Exportarlo a PDF |
 
-## Instalación
+Todo queda guardado en MongoDB y sigue ahí al volver a abrirlo. Si la conexión se corta, la planta no se para: lo pendiente se guarda al volver. Y si no tienes MongoDB, funciona igual, sin guardar nada.
 
-1. **Clona el Repositorio**
+## Empezar
 
-#### Para https:
-   ```bash
-   https://github.com/robertcanoe/BrewScada.git
-   
-   cd BrewScada
-   ```
+1. **Descarga [BrewScada](https://github.com/robertcanoe/BrewScada/releases/latest/download/BrewScada-win-x64.zip)**, descomprímelo y abre `BrewScada.exe`. No hay que instalar nada más.
+2. **Pulsa Empezar.** La planta se pone en marcha y hace la primera serie de lotes.
+3. **¿Quieres que se guarde?** Pon en marcha [MongoDB](docs/instalacion.md#guardar-los-lotes-en-mongodb) y pulsa **Reintentar**.
 
-#### Para shh:
-```bash
-   git@github.com:robertcanoe/BrewScada.git
+También se puede [abrir en Linux](docs/instalacion.md#abrirlo-en-linux), con Wine. Para compilarlo, mira [Desarrollo](docs/desarrollo.md).
 
-   cd BrewScada
-   ```
+## Documentación
 
+| Para usarlo | Por dentro |
+| --- | --- |
+| [Guía de uso](docs/guia.md), con capturas | [Arquitectura](docs/arquitectura.md) |
+| [Instalación y actualización](docs/instalacion.md) | [Desarrollo, pruebas y publicación](docs/desarrollo.md) |
+| [Historial de versiones](CHANGELOG.md) | [Qué se encontró en la versión 1](docs/informes/revision-version-1.md) |
 
-2. **Instala Dependencias**
-- Asegúrate de tener .NET Framework 4.7.2+ instalado.
-- Descarga e instala MongoDB y configúralo en localhost:27017.
-- Abre el proyecto en Visual Studio y restaura los paquetes NuGet:
-```bash
-dotnet restore
-```
-### 3. Compila y Ejecuta
-- Compila el proyecto en Visual Studio (`Build > Build Solution`).
-- Ejecuta `BrewScada.exe` desde `bin/Debug` o `bin/Release` con permisos de administrador.
+Hecho por [Roberto Cano Estévez](https://robertcanoe.dev) y Carlos Castro.
 
-### 4. Inicialización
-- Al iniciar por primera vez, el inventario se carga con:
-  - Malta: 2000 kg
-  - Agua: 12000 L
-  - Levadura: 7.5 kg
-  - Botellas: 10000 unidades
-  - Lúpulo: 30 kg
-
-## Uso
-
-### 1. Iniciar un Batch
-- Haz clic en "Empezar" para comenzar un nuevo lote. Se generará un nombre como `Batch_0001`.
-- Observa el progreso en la barra y las etiquetas de etapa.
-
-### 2. Pausar o Detener
-- Usa "Pausar" para suspender y "Continuar" para reanudar.
-- "Detener" finaliza el batch actual completando las etapas restantes.
-
-### 3. Monitorear Inventario
-- Revisa las etiquetas de inventario. Si un recurso cae por debajo del umbral mínimo (ej. Malta < 200 kg), aparecerá una alerta en rojo.
-
-### 4. Exportar Registros
-- Haz clic en "Exportar a PDF" para generar un informe con los logs de producción.
-
-## Estructura del Proyecto
-- `Form1.cs` / `Form1.Designer.cs`: Lógica principal y diseño de la interfaz gráfica.
-- `InventoryManager.cs`: Gestión del inventario (CRUD y alertas).
-- `ProductionLog.cs`: Registro y exportación de logs a PDF.
-- `MongoDBConnection.cs`: Conexión y operaciones con MongoDB.
-- `Program.cs`: Punto de entrada de la aplicación.
-- `Ingrediente.cs`: Modelos de datos (Ingrediente, Produccion, Counter).
-
-## Detalles Técnicos
-- **Simulación**: Usa timers (`_processTimer`, `_progressTimer`, `_delayTimer`) para simular el proceso:
-  - `_processTimer.Interval = 7500` (7.5 s por hora).
-  - `_delayTimer.Interval = 10000` (10 s de retraso tras embotellado).
-- **Merma**: Factor de pérdida del 10% (`MERMA_FACTOR = 0.9`).
-- **Base de Datos**: Colecciones en MongoDB:
-  - `Ingredientes`: Materias primas.
-  - `Produccion`: Logs de batches.
-  - `Counters`: Contador de nombres de batches.
-  - `BatchesBotellas`: Botellas producidas.
-
-## Resolución de Problemas
-- **"Un lote está ya en ejecución"**: Finaliza el batch actual con "Detener".
-- **Batch no cambia de nombre**: Verifica que MongoDB esté activo en `localhost:27017`.
-- **Error al exportar PDF**: Asegúrate de tener permisos de escritura en la carpeta destino.
-
-## Desarrollada:
-- *Roberto Cano y Carlos Castro*
+**Sin licencia:** todos los derechos reservados. Puedes usar BrewScada y leer su código, pero no reutilizarlo. Las bibliotecas de terceros y sus licencias están en [LICENCIAS.txt](LICENCIAS.txt).

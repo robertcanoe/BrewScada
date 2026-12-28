@@ -70,14 +70,6 @@ jobs:
           name: capturas
           path: ${{ runner.temp }}\capturas
           retention-days: 7
-      - name: Escribir las capturas en el registro (temporal)
-        if: always()
-        shell: pwsh
-        run: |
-          foreach ($imagen in Get-ChildItem "$env:RUNNER_TEMP/capturas/*.png") {
-            $texto = [Convert]::ToBase64String([IO.File]::ReadAllBytes($imagen))
-            for ($i = 0; $i -lt $texto.Length; $i += 4000) { "IMG:$($imagen.BaseName):" + $texto.Substring($i, [Math]::Min(4000, $texto.Length - $i)) }
-          }
       - name: Empaquetar
         run: python scripts/empaquetar.py
       - name: Abrir, usar y cerrar el programa empaquetado
@@ -89,3 +81,29 @@ jobs:
           path: publicado/BrewScada-win-x64.zip
           compression-level: 0
           if-no-files-found: error
+
+  docs:
+    name: Documentación y versión
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: .github/scripts/check-docs.py
+      - run: .github/scripts/version.py check
+
+  # Cuando llega a la rama principal un número de versión nuevo y pasa las pruebas, queda publicado con el programa y sus novedades.
+  publish:
+    name: Publicar la versión
+    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    needs: [linux, windows, docs]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: gh run download "$GITHUB_RUN_ID" --name programa
+      - run: .github/scripts/publish-version.sh BrewScada-win-x64.zip
