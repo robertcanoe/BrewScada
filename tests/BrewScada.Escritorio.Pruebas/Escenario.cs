@@ -118,6 +118,8 @@ internal sealed class Escenario : IDisposable
 
     public void Dispose()
     {
+        // Antes que la carpeta: si sigue intentando guardar, volvería a crear en ella el diario de errores
+        Ventana.Servicio.Dispose();
         Ventana.Dispose();
         _carpeta.Delete(recursive: true);
     }
