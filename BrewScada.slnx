@@ -1,2 +1,8 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BrewScada.Dominio/BrewScada.Dominio.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BrewScada.Dominio.Pruebas/BrewScada.Dominio.Pruebas.csproj" />
+  </Folder>
 </Solution>
